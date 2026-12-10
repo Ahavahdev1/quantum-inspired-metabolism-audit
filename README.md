@@ -46,12 +46,19 @@ O repositório inclui artefatos visuais completos gerados para suportar auditori
 *   **Figura 5 — Ponte Energético-Estérica Híbrida:** Análise empírica do RDKit 3D Group SASA e prova de conceito de ablação ($N=500$), demonstrando a superação do limiar de $\ge 90\%$ exigido pelo Q4Bio.
 *   **Figura 6 — Matriz de Validação OOD e Mecanismo de Não-Redundância:** Evidência empírica de complementaridade de módulos em substratos críticos (ex: interações de acoplamento da CYP2C9 como ponte de sal na Arg108 e empilhamento $\pi$-$\pi$ na Phe114), validando os 100% de recall em conjuntos cegos fora de distribuição.
 
-![Figura 1](abstrato/figuras/fig1_validacao_experimental_mea.png)
-![Figura 2](abstrato/figuras/fig2_benchmark_latencia_qmmm.png)
-![Figura 3](abstrato/figuras/fig3_head_to_head_mea_vs_dwave.png)
-![Figura 4](abstrato/figuras/fig4_correlacao_experimental_auditada.png)
-![Figura 5](abstrato/figuras/fig5_hybrid_steric_insight.png)
-![Figura 6](abstrato/figuras/Figura_6_Ablação_OOD_Matriz.png)
+### Visualização dos Resultados da Auditoria
+
+<img src="abstrato/figuras/fig1_validacao_experimental_mea.png" alt="Figura 1" width="700"/>
+
+<img src="abstrato/figuras/fig2_benchmark_latencia_qmmm.png" alt="Figura 2" width="700"/>
+
+<img src="abstrato/figuras/fig3_head_to_head_mea_vs_dwave.png" alt="Figura 3" width="700"/>
+
+<img src="abstrato/figuras/fig4_correlacao_experimental_auditada.png" alt="Figura 4" width="700"/>
+
+<img src="abstrato/figuras/fig5_hybrid_steric_insight.png" alt="Figura 5" width="700"/>
+
+<img src="abstrato/figuras/Figura_6_Ablação_OOD_Matriz.png" alt="Figura 6" width="700"/>
 
 ---
 
