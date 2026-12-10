@@ -49,22 +49,22 @@ O repositório inclui artefatos visuais completos gerados para suportar auditori
 ### Visualização dos Resultados da Auditoria
 
 ![Validação Clínica In Vitro vs In Silico](abstrato/figuras/fig1_validacao_experimental_mea.png)
-Figura 1: Comparação do fluxo metabólico real versus predito entre as 5 isoformas canônicas do citocromo P450 humano.
+**Figura 1:** Comparação do fluxo metabólico real versus predito entre as 5 isoformas canônicas do citocromo P450 humano.
 
 ![Benchmark de Custo Computacional](abstrato/figuras/fig2_benchmark_latencia_qmmm.png)
-Figura 2: Comparação de latência em escala logarítmica.
+**Figura 2:** Comparação de latência em escala logarítmica.
 
 ![Comparação com Amostrador D-Wave](abstrato/figuras/fig3_head_to_head_mea_vs_dwave.png)
-Figura 3: Latência de execução e equivalência absoluta de energia.
+**Figura 3:** Latência de execução e equivalência absoluta de energia.
 
 ![Paridade Empírica e Distribuição de Erros](abstrato/figuras/fig4_correlacao_experimental_auditada.png)
-Figura 4: Gráfico de paridade experimental e dispersão do erro de energia livre.
+**Figura 4:** Gráfico de paridade experimental e dispersão do erro de energia livre.
 
 ![Ponte Energético-Estérica Híbrida](abstrato/figuras/fig5_hybrid_steric_insight.png)
-Figura 5: Análise empírica do RDKit 3D Group SASA e prova de conceito de ablação.
+**Figura 5:** Análise empírica do RDKit 3D Group SASA e prova de conceito de ablação.
 
 ![Matriz de Validação OOD](abstrato/figuras/Figura_6_Ablação_OOD_Matriz.png)
-Figura 6: Evidência empírica de complementaridade de módulos em substratos críticos.
+**Figura 6:** Evidência empírica de complementaridade de módulos em substratos críticos.
 
 ---
 
