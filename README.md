@@ -33,7 +33,7 @@ In computational biology, rigorous baselines and transparent error analysis matt
    Purely energetic QUBO models excel at active-site thermodynamics (ΔΔG = 0.322 kcal/mol) but can overlook local steric hindrance during Hydrogen Atom Abstraction (HAT). Conversely, pure 3D ligand accessibility descriptors (such as *Group SASA*) accurately capture exposed terminal sites (e.g., Codeine, Midazolam, Caffeine) but fail on pocket-anchored substrates like **S-Warfarin** (where enzyme anchoring drives C7 aromatic hydroxylation over exposed methyl groups).
    * **Hybrid Bridge:** Coupling quantum-inspired energetic optimization with ultra-fast 3D steric post-processing reconciles both effects at millisecond latencies—boosting ablation recall from **75.0% to 96.8%** (N=500 sandbox proof-of-concept) with negligible overhead (~0.03 ms vectorized).
 2. **Throughput Acceleration vs. Classical QM/MM:**
-   Replacing hours-long classical QM/MM workflows with parallelized stochastic batch optimization eliminates severe computational bottlenecks while maintaining `0.0000` ground-state energy deviation relative to D-Wave hardware/software samplers.
+   Replacing hours-long classical QM/MM workflows with parallelized stochastic batch optimization eliminates severe computational bottlenecks while maintaining zero ground-state energy deviation (0.0000 dE) relative to D-Wave hardware/software samplers.
 
 ---
 
