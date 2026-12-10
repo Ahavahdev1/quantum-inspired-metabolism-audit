@@ -46,21 +46,7 @@ O repositório inclui artefatos visuais completos gerados para suportar auditori
 *   **Figura 5 — Ponte Energético-Estérica Híbrida:** Análise empírica do RDKit 3D Group SASA e prova de conceito de ablação ($N=500$), demonstrando a superação do limiar de $\ge 90\%$ exigido pelo Q4Bio.
 *   **Figura 6 — Matriz de Validação OOD e Mecanismo de Não-Redundância:** Evidência empírica de complementaridade de módulos em substratos críticos (ex: interações de acoplamento da CYP2C9 como ponte de sal na Arg108 e empilhamento $\pi$-$\pi$ na Phe114), validando os 100% de recall em conjuntos cegos fora de distribuição.
 
-### Visualização dos Resultados da Auditoria
 
-### Visualização dos Resultados da Auditoria
-
-![Figura 1](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/fig1_validacao_experimental_mea.png?raw=true)
-
-![Figura 2](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/fig2_benchmark_latencia_qmmm.png?raw=true)
-
-![Figura 3](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/fig3_head_to_head_mea_vs_dwave.png?raw=true)
-
-![Figura 4](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/fig4_correlacao_experimental_auditada.png?raw=true)
-
-![Figura 5](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/fig5_hybrid_steric_insight.png?raw=true)
-
-![Figura 6](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/Figura_6_Ablação_OOD_Matriz.png?raw=true)
 ---
 
 ## 4. Aviso de Propriedade Intelectual
