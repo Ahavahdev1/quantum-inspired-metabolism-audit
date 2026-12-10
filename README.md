@@ -48,18 +48,19 @@ O repositório inclui artefatos visuais completos gerados para suportar auditori
 
 ### Visualização dos Resultados da Auditoria
 
-<img src="abstrato/figuras/fig1_validacao_experimental_mea.png" alt="Figura 1" width="700"/>
+### Visualização dos Resultados da Auditoria
 
-<img src="abstrato/figuras/fig2_benchmark_latencia_qmmm.png" alt="Figura 2" width="700"/>
+![Figura 1](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/fig1_validacao_experimental_mea.png?raw=true)
 
-<img src="abstrato/figuras/fig3_head_to_head_mea_vs_dwave.png" alt="Figura 3" width="700"/>
+![Figura 2](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/fig2_benchmark_latencia_qmmm.png?raw=true)
 
-<img src="abstrato/figuras/fig4_correlacao_experimental_auditada.png" alt="Figura 4" width="700"/>
+![Figura 3](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/fig3_head_to_head_mea_vs_dwave.png?raw=true)
 
-<img src="abstrato/figuras/fig5_hybrid_steric_insight.png" alt="Figura 5" width="700"/>
+![Figura 4](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/fig4_correlacao_experimental_auditada.png?raw=true)
 
-<img src="abstrato/figuras/Figura_6_Ablação_OOD_Matriz.png" alt="Figura 6" width="700"/>
+![Figura 5](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/fig5_hybrid_steric_insight.png?raw=true)
 
+![Figura 6](https://github.com/Ahavahdev1/quantum-inspired-metabolism-audit/blob/main/abstrato/figuras/Figura_6_Ablação_OOD_Matriz.png?raw=true)
 ---
 
 ## 4. Aviso de Propriedade Intelectual
