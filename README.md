@@ -46,6 +46,25 @@ O repositório inclui artefatos visuais completos gerados para suportar auditori
 *   **Figura 5 — Ponte Energético-Estérica Híbrida:** Análise empírica do RDKit 3D Group SASA e prova de conceito de ablação ($N=500$), demonstrando a superação do limiar de $\ge 90\%$ exigido pelo Q4Bio.
 *   **Figura 6 — Matriz de Validação OOD e Mecanismo de Não-Redundância:** Evidência empírica de complementaridade de módulos em substratos críticos (ex: interações de acoplamento da CYP2C9 como ponte de sal na Arg108 e empilhamento $\pi$-$\pi$ na Phe114), validando os 100% de recall em conjuntos cegos fora de distribuição.
 
+### Visualização dos Resultados da Auditoria
+
+![Validação Clínica In Vitro vs In Silico](figuras/fig1_validacao_experimental_mea.png)
+*Figura 1: Comparação do fluxo metabólico real versus predito entre as 5 isoformas canônicas do citocromo P450 humano.*
+
+![Benchmark de Custo Computacional](figuras/fig2_benchmark_latencia_qmmm.png)
+*Figura 2: Comparação de latência em escala logarítmica.*
+
+![Comparação com Amostrador D-Wave](figuras/fig3_head_to_head_mea_vs_dwave.png)
+*Figura 3: Latência de execução e equivalência absoluta de energia.*
+
+![Paridade Empírica e Distribuição de Erros](figuras/fig4_correlacao_experimental_auditada.png)
+*Figura 4: Gráfico de paridade experimental e dispersão do erro de energia livre.*
+
+![Ponte Energético-Estérica Híbrida](figuras/fig5_hybrid_steric_insight.png)
+*Figura 5: Análise empírica do RDKit 3D Group SASA e prova de conceito de ablação.*
+
+![Matriz de Validação OOD](figuras/Figura_6_Ablação_OOD_Matriz.png)
+*Figura 6: Evidência empírica de complementaridade de módulos em substratos críticos.*
 *Resumos detalhados e logs brutos de execução de sistema estão documentados e arquivados em `AUDIT_REPORT.md`.*
 
 ---
