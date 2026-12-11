@@ -86,13 +86,15 @@ Prior to biochemical adaptation, the underlying MEA Annealer engine was audited 
 ### 4.2 Full 5-Isoform CYP450 QUBO Screening Results
 Using `MEAAnnealerSolver` (`solve_qubo` via 16-Thread CSR LLVM engine, `top_k=10` ensemble extraction), we evaluated five canonical substrates covering **all five target human CYP isoforms** required by Q4Bio 2.0:
 
-| Substrate | Target Isoform | Logic Qubits (QUBO) | Primary Predicted SoM (Spin State) | $E_{\text{act}}$ (kcal/mol) | Pure-QUBO Branching Flux (310 K) | Solver Latency (16T CPU) |
+
+| Substrate | Target Isoform | QUBO Variables | Primary Predicted SoM (Spin State) | $E_{\text{act}}$ (kcal/mol) | Pure-QUBO Branching Flux (310 K) | Solver Latency (16T CPU) |
 | :--- | :--- | :---: | :--- | :---: | :--- | :---: |
 | **Codeine** | **CYP2D6** (`2F9Q`) | 36 | O-demethylation to Morphine (Doublet $S=1/2$) | 10.63 | **78.9%** vs. 21.1% (N-demethyl) | **26.49 ms** |
 | **S-Warfarin** | **CYP2C9** (`1OG5`) | 36 | 7-hydroxylation (Doublet $S=1/2$) | 10.33 | **78.3%** vs. 21.7% (6-OH) | **25.90 ms** |
 | **Midazolam** | **CYP3A4** (`1TQN`) | 24 | 1'-hydroxylation (Doublet $S=1/2$) | 9.83 | **84.9%** vs. 15.1% (4-OH) | **23.65 ms** |
 | **Caffeine** | **CYP1A2** (`2HI4`) | 36 | N3-demethylation to Paraxanthine (Doublet $S=1/2$) | 10.43 | **74.9%** vs. 25.1% (Theobromine) | **31.87 ms** |
 | **Acetaminophen** | **CYP2E1** (`3E4E`) | 24 | N-acetyl-p-benzoquinone imine / **NAPQI** (Doublet $S=1/2$) | 10.23 | **84.3%** vs. 15.7% (3-OH) | **14.69 ms** |
+
 
 **Key Observation:** Across all five isoforms, the pure-QUBO solver collapsed 100% valid one-hot transition states in **14.7–31.9 ms** (and **12.4–19.6 ms** in single ground-state mode, matching D-Wave Ocean C++ exact energy), recovering clinically validated metabolic pathways (including toxic reactive metabolite NAPQI formation in CYP2E1 and dominant Paraxanthine flux in CYP1A2). When coupled with the 3D pocket steric filter (Group SASA, **55.9 ms/drug** end-to-end), primary pathway flux aligns within an average clinical HLM error of **$\text{MAE} = 0.322\text{ kcal/mol}$** ($< 0.430\text{ kcal/mol}$ threshold) and achieves **100% Top-2 SoM Recall (13/13)** across canonical and blind OOD substrates;
 
