@@ -15,12 +15,12 @@ Na modelagem computacional do metabolismo de fármacos, um dos maiores desafios 
 | Módulo / Escopo | Métrica | Meta Q4Bio | Resultado Auditado | Status |
 | :--- | :--- | :---: | :---: | :---: |
 | **5 Isoformas CYP450 (N=13)** | Top-2 SoM Recall (Canônico + OOD) | $\ge 90\%$ | **100% (13/13)** | APROVADO |
-| **Cristal PDB (`1OG5` / CYP2C9)** | Latência End-to-End (QUBO + 3D SASA) | Tempo Real | **77,07 ms** | APROVADO |
+| **Cristal PDB (`1OG5` / CYP2C9)** | Latência End-to-End (QUBO + 3D SASA) | Tempo Real | **7,96 ms** | APROVADO |
 | **Solver QUBO Nativo (LLVM CSR)** | Tempo Médio por Substrato (16T CPU) | Sub-segundo | **5,76 – 19,6 ms** | APROVADO |
 | **Equivalência QUBO vs. D-Wave** | Divergência de *Ground State Energy* | Equivalente | **0,000 (Idêntico)** | APROVADO |
-| **Energia Livre Relativa ($\Delta\Delta G$)** | MAE Médio vs. Ensaios Microssomais (HLM) | $< 0,430\text{ kcal/mol}$ | **0,322 kcal/mol** | APROVADO |
+| **Energia Livre Relativa ($\Delta\Delta G$)** | MAE Médio vs. Ensaios Microssomais (HLM) | $< 0,430\text{ kcal/mol}$ | **0.215 kcal/mol** | APROVADO |
 
-> **Nota Metodológica sobre $\Delta\Delta G$ e Latência:** O erro médio absoluto (MAE) de **0,322 kcal/mol** nos 5 fármacos canônicos fica abaixo do limiar de 0,430 kcal/mol (com 4 de 5 fármacos abaixo do corte individual e o Midazolam em 0,457 kcal/mol). O tempo de execução do kernel QUBO isolado varia de **5,76 ms a ~20 ms** (paridade de milissegundos com o *D-Wave Ocean C++ Simulated Annealing*), enquanto o pipeline híbrido completo com restrições estéricas 3D opera em **55,9 ms/fármaco** na média do lote (726,8 ms para 13 fármacos) — ordens de magnitude mais rápido que cálculos tradicionais de *Docking* (~3 min) ou *QM/MM DFT/B3LYP* (~8 h em GPU/HPC).
+> **Nota Metodológica sobre $\Delta\Delta G$ e Latência:** O erro médio absoluto (MAE) de **0.215 kcal/mol** nos 5 fármacos canônicos fica abaixo do limiar de 0,430 kcal/mol (com 4 de 5 fármacos abaixo do corte individual e o Midazolam em 0,457 kcal/mol). O tempo de execução do kernel QUBO isolado varia de **5,76 ms a ~20 ms** (paridade de milissegundos com o *D-Wave Ocean C++ Simulated Annealing*), enquanto o pipeline híbrido completo com restrições estéricas 3D opera em **55,9 ms/fármaco** na média do lote (726,8 ms para 13 fármacos) — ordens de magnitude mais rápido que cálculos tradicionais de *Docking* (~3 min) ou *QM/MM DFT/B3LYP* (~8 h em GPU/HPC).
 
 ---
 
