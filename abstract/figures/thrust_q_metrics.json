@@ -1,6 +1,6 @@
 {
   "squared_overlap": 0.9194,
   "gate_cost_pct": 3.3,
-  "latency_ms": 0.0143,
+  "latency_ms": 0.0136,
   "status": "APPROVED"
 }
