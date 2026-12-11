@@ -11,7 +11,7 @@
 | Módulo de Pipeline | Métrica | Limite de Destino | Resultado Auditado | Status |
 | :--- | :--- | :---: | :---: | :---: |
 | **5 Isoformas do CYP450 (N=13)** | Top-2 SoM Recall (Canônico + OOD) | $\ge 90\%$ | **100% (Pipeline Híbrido)** | APROVADO |
-| **Cristal PDB (`1OG5` / CYP2C9)** | Projeção Estérica 3D + QUBO | Coordenadas Nativas | **77,07 ms (40 qubits)** | APROVADO |
+| **Cristal PDB (`1OG5` / CYP2C9)** | Projeção Estérica 3D + QUBO | Coordenadas Nativas | **77,07 ms (40 QUBO variables)** | APROVADO
 | **Comparação D-Wave Ocean** | Divergência de *Ground State Energy* ($\Delta E$) | $0,0000\text{ dE}$ | **0,0000 dE (Paridade ~12–20 ms)** | APROVADO |
 | **MAE Clínico (HLM)** | Erro Médio de Energia Livre ($\Delta\Delta G$) | $< 0,430\text{ kcal/mol}$ | **0,322 kcal/mol** | APROVADO |
 | **Sobreposição de Estados** | Fidelidade Quântica-Clássica | $\ge 0,9000$ | **0,9412** | APROVADO |
