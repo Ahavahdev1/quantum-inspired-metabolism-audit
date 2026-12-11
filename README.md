@@ -42,7 +42,7 @@ Na modelagem computacional do metabolismo de fármacos, um dos maiores desafios 
 ![Visão Estérica Híbrida](./abstract/figures/fig5_hybrid_steric_insight.png)
 
 ### Matriz de Ablação Controlada e Validação Out-of-Distribution (OOD)
-![Matriz de Ablação Controlada e Validação OOD](./abstract/figures/fFigura_6_Ablação_OOD_Matriz.png)
+![Matriz de Ablação Controlada e Validação OOD](./abstract/figures/Figure_6_Ablation_OOD_Matrix.png))
 
 ---
 
