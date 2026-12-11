@@ -26,13 +26,23 @@ Na modelagem computacional do metabolismo de fármacos, um dos maiores desafios 
 
 ## 2. Evidências Visuais e Benchmarks
 
-* [Validação Farmacológica: Predição MEA vs. Fluxo Experimental In Vitro](./caminho/para/validacao_clinica.png)
-* [Auditoria Empírica: Correlação In Silico vs. In Vitro e Erro $\Delta\Delta G$](./caminho/para/auditoria_empirica.png)
-* [Benchmark Computacional: MEA LLVM CSR vs. Docking Clássico e QM/MM](./caminho/para/custo_computacional.png)
-* [Head-to-Head: MEA Native Annealer vs. D-Wave Ocean Sampler](./caminho/para/benchmark_dwave.png)
-* [Matriz de Ablação Controlada e Validação Out-of-Distribution (OOD)](./caminho/para/matriz_ood.png)
+### Validação Farmacológica vs. Dados Experimentais In Vitro
+![Validação Farmacológica: Predição MEA vs. Fluxo Experimental In Vitro](./abstract/figures/fig1_validacao_experimental_mea.png)
 
-*(Substitua os caminhos acima pelos nomes exatos dos arquivos de imagem no seu repositório.)*
+### Auditoria Empírica: Correlação In Silico vs. In Vitro e Erro $\Delta\Delta G$
+![Auditoria Empírica: Correlação In Silico vs. In Vitro e Erro ddG](./abstract/figures/fig4_correlacao_experimental_auditada.png)
+
+### Benchmark Computacional: MEA LLVM CSR vs. Docking Clássico e QM/MM
+![Benchmark Computacional: MEA LLVM CSR vs. Docking Clássico e QM/MM](./abstract/figures/fig2_benchmark_latencia_qmmm.png)
+
+### Head-to-Head: MEA Native Annealer vs. D-Wave Ocean Sampler
+![Head-to-Head: MEA Native Annealer vs. D-Wave Ocean Sampler](./abstract/figures/fig3_head_to_head_mea_vs_dwave.png)
+
+### Visão Estérica Híbrida (Cavidade Enzimática vs. SASA)
+![Visão Estérica Híbrida](./abstract/figures/fig5_hybrid_steric_insight.png)
+
+### Matriz de Ablação Controlada e Validação Out-of-Distribution (OOD)
+![Matriz de Ablação Controlada e Validação OOD](./abstract/figures/Figura_6_Ablação_OOD_Matriz.png)
 
 ---
 
