@@ -5,6 +5,7 @@
 [![Program](https://img.shields.io/badge/Target-Wellcome%20Leap%20Q4Bio%202.0-blue.svg)](AUDIT_REPORT.md)
 [![HLM MAE](https://img.shields.io/badge/Clinical%20MAE%20(HLM%2C%20N%3D5)-0.322%20kcal%2Fmol-success.svg)](AUDIT_REPORT.md)
 [![Integrity](https://img.shields.io/badge/Audit%20Status-6%2F6%20PASSED%20(28.05s)-brightgreen.svg)](audit_summary.json)
+[![Live Sandbox](https://img.shields.io/badge/Live%20Verification-Render%20Sandbox%20Portal-10b981?style=for-the-badge)](https://mea-q4bio-69vr.onrender.com)
 
 ---
 
@@ -77,6 +78,14 @@ This repository acts as a public audit and reproducibility showcase. While the c
   `SHA256-86ABDB410C714ABD2EACE99AEF838C5E9A93BADDB596812162FFA5FCBDA3120F`
 
 For complete breakdown across all 5 CYP450 isoforms (`CYP1A2`, `CYP2C9`, `CYP2E1`, `CYP2D6`, `CYP3A4`), see [`AUDIT_REPORT.md`](AUDIT_REPORT.md).
+
+### Live Zero-Trust Empirical Verification (Render Cloud + Open Client)
+Reviewers can empirically test the private MEA v14.5 CSR solver without exposing closed-source kernels:
+* **Interactive Web Portal (Opt-In Sandbox):** [https://mea-q4bio-69vr.onrender.com](https://mea-q4bio-69vr.onrender.com)
+* **Open CLI Verifier:** Run [`verify_empirically.py`](verify_empirically.py) locally to transmit a 12-qubit partitioned CYP2C9 (`1OG5`) QUBO matrix, independently recompute $E = x^T Q x$ on your machine, and benchmark live against `dwave-samplers`:
+  ```bash
+  python verify_empirically.py
+  ```
 
 ---
 
