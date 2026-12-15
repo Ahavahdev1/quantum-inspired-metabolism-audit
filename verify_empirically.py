@@ -1,13 +1,17 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 ==============================================================================
  MEA-Q4Bio2: ZERO-TRUST EMPIRICAL VERIFIER (OPEN CLIENT)
- Sends public QUBO matrices to the hosted MEA Render API, independently verifies
- E = x^T Q x locally, and compares head-to-head against local D-Wave Ocean SA.
+ Modes:
+   1. Default        : Sends 12-qubit CYP2C9 (1OG5) QUBO to Render API, verifies
+                       E = x^T Q x locally, and compares vs. local D-Wave Ocean SA.
+   2. --brute-force  : Exhaustively enumerates all 2^20 (1,048,576) states of a
+                       deterministic 20-qubit QUBO and verifies exact ground state.
 ==============================================================================
 """
 import argparse
 import json
+import random
 import sys
 import time
 import urllib.request
@@ -41,20 +45,9 @@ def verify_partitioned_one_hot(sample):
     return all(sum(sample.get(i, 0) for i in blk) == 1 for blk in blocks)
 
 
-def main():
-    parser = argparse.ArgumentParser(description="MEA-Q4Bio2 Empirical Zero-Trust Verifier")
-    parser.add_argument("--url", default=DEFAULT_RENDER_URL, help="Hosted MEA /solve_qubo endpoint")
-    args = parser.parse_args()
-
-    print("=" * 80)
-    print(" MEA-Q4Bio2 | ZERO-TRUST EMPIRICAL VERIFIER")
-    print("=" * 80)
-    print(f"[*] Target Endpoint : {args.url}")
-    print("[*] Sending 12-qubit CYP2C9 (1OG5) QUBO payload...")
-
-    payload = json.dumps({"Q": BENCHMARK_QUBO, "num_variables": 12, "top_k": 1}).encode("utf-8")
-    req = urllib.request.Request(args.url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
-
+def call_render_api(url, Q_dict, n_vars):
+    payload = json.dumps({"Q": Q_dict, "num_variables": n_vars, "top_k": 1}).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
     t0 = time.perf_counter()
     try:
         with urllib.request.urlopen(req, timeout=75) as resp:
@@ -63,8 +56,90 @@ def main():
         print(f"[!] Could not reach Render API: {exc}")
         sys.exit(1)
     dt_http = (time.perf_counter() - t0) * 1000.0
-
     sample = {int(k): int(v) for k, v in data["sample"].items()}
+    return data, sample, dt_http
+
+
+def run_brute_force_mode(url):
+    n = 20
+    print("=" * 80)
+    print(f" MEA-Q4Bio2 | EXHAUSTIVE BRUTE-FORCE VERIFICATION (N={n} -> 2^{n} = {1<<n:,} STATES)")
+    print("=" * 80)
+
+    rng = random.Random(42)
+    Q_bf = {}
+    for i in range(n):
+        for j in range(i, n):
+            Q_bf[f"{i},{j}"] = round(rng.uniform(-1.0, 1.0), 4)
+
+    # Vectorized exact enumeration over all 2^20 states via NumPy (with pure-Python fallback)
+    t_bf0 = time.perf_counter()
+    try:
+        import numpy as np
+        Q_mat = np.zeros((n, n), dtype=np.float64)
+        for k, w in Q_bf.items():
+            u, v = [int(p) for p in k.split(",")]
+            Q_mat[u, v] = w
+
+        best_e = float("inf")
+        best_bits = None
+        bit_shifts = np.arange(n, dtype=np.uint32)
+        chunk_size = 65536
+        for start in range(0, 1 << n, chunk_size):
+            end = min(start + chunk_size, 1 << n)
+            ints = np.arange(start, end, dtype=np.uint32)
+            X = ((ints[:, None] & (1 << bit_shifts)) > 0).astype(np.float64)
+            energies = np.sum((X @ Q_mat) * X, axis=1)
+            idx_min = int(np.argmin(energies))
+            if energies[idx_min] < best_e:
+                best_e = float(energies[idx_min])
+                best_bits = [int(b) for b in X[idx_min]]
+    except ImportError:
+        import itertools
+        print("[!] NumPy not found; running pure-Python enumeration on N=16 for speed...")
+        n = 16
+        Q_bf = {k: v for k, v in Q_bf.items() if max(int(p) for p in k.split(",")) < n}
+        best_e = float("inf")
+        best_bits = None
+        for bits in itertools.product([0, 1], repeat=n):
+            e = compute_energy_locally(Q_bf, {i: bits[i] for i in range(n)})
+            if e < best_e:
+                best_e = e
+                best_bits = list(bits)
+
+    dt_bf_ms = (time.perf_counter() - t_bf0) * 1000.0
+    print(f"[+] Brute-Force Exact Optimum : {best_e:.6f} (Evaluated {1<<n:,} states in {dt_bf_ms:.1f} ms)")
+
+    print(f"[*] Querying MEA Render Core ({url})...")
+    data, sample, dt_http = call_render_api(url, Q_bf, n)
+    local_mea_energy = compute_energy_locally(Q_bf, sample)
+    gap = abs(local_mea_energy - best_e)
+
+    print(f"[+] Engine Mode               : {data.get('engine')}")
+    print(f"[+] MEA Server Latency        : {data.get('latency_ms')} ms (HTTP total: {dt_http:.1f} ms)")
+    print(f"[+] MEA Local Check (x^T Q x) : {local_mea_energy:.6f}  [INDEPENDENTLY VERIFIED]")
+    print(f"[+] Optimality Gap |MEA - BF| : {gap:.6f}")
+    print(f"[+] MATHEMATICAL VERDICT      : {'EXACT GLOBAL OPTIMUM MATCH (100%)' if gap < 1e-4 else 'SUB-OPTIMAL'}")
+    print("=" * 80)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="MEA-Q4Bio2 Empirical Zero-Trust Verifier")
+    parser.add_argument("--url", default=DEFAULT_RENDER_URL, help="Hosted MEA /solve_qubo endpoint")
+    parser.add_argument("--brute-force", action="store_true", help="Run exhaustive 2^20 brute-force check")
+    args = parser.parse_args()
+
+    if args.brute_force:
+        run_brute_force_mode(args.url)
+        return
+
+    print("=" * 80)
+    print(" MEA-Q4Bio2 | ZERO-TRUST EMPIRICAL VERIFIER")
+    print("=" * 80)
+    print(f"[*] Target Endpoint : {args.url}")
+    print("[*] Sending 12-qubit CYP2C9 (1OG5) QUBO payload...")
+
+    data, sample, dt_http = call_render_api(args.url, BENCHMARK_QUBO, 12)
     local_energy = compute_energy_locally(BENCHMARK_QUBO, sample)
     active = sorted([k for k, v in sample.items() if v == 1])
     one_hot_ok = verify_partitioned_one_hot(sample)

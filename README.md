@@ -85,7 +85,10 @@ Reviewers can empirically test the private MEA v14.5 CSR solver without exposing
 * **Open CLI Verifier:** Run [`verify_empirically.py`](verify_empirically.py) locally to transmit a 12-qubit partitioned CYP2C9 (`1OG5`) QUBO matrix, independently recompute $E = x^T Q x$ on your machine, and benchmark live against `dwave-samplers`:
   ```bash
   python verify_empirically.py
+  # Exhaustive 2^20 (1,048,576 states) brute-force proof of exactness:
+  python verify_empirically.py --brute-force
   ```
+* **Dataset Methodology & Dense N=500 Stress-Test:** Full mathematical derivation of $Q$, OOD scaffold breakdown, and our 500-molecule dense throughput audit (`100.0%` graph density, `500/500` one-hot compliance, `10.21 ms` E2E) are documented in [`METADATA_AND_PHYSICS.md`](METADATA_AND_PHYSICS.md).
 
 ---
 
