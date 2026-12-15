@@ -90,6 +90,8 @@ Reviewers can empirically test the private MEA v14.5 CSR solver without exposing
   ```
 * **Dataset Methodology & Dense N=500 Stress-Test:** Full mathematical derivation of $Q$, OOD scaffold breakdown, and our 500-molecule dense throughput audit (`100.0%` graph density, `500/500` one-hot compliance, `10.21 ms` E2E) are documented in [`METADATA_AND_PHYSICS.md`](METADATA_AND_PHYSICS.md).
 
+> **Infrastructure Note (Render Free-Tier Cold Start):** Because the live cloud sandbox runs on a free-tier instance without persistent keep-alive, the first request after 15 minutes of inactivity incurs a ~30–50s container wake-up and JIT warmup delay before returning sub-50 ms pure solver inference. Subsequent calls execute immediately in real time (the CLI verifier sets `timeout=75s` to accommodate cold starts).
+
 ---
 
 ## 4. Humanitarian Open-Science Spin-Off (Alzheimer's Tau Research)
